@@ -61,27 +61,14 @@ berryeye/
 
 当前支持的命令包括：
 
-- `: SVO LR/UD angle`
-- `: AI 1/0`
-- `: TRK 1/0`
-- `: CAM SHOT`
-- `: CAM REC`
-- `: CAM END`
+- `: SVO LR/UD angle` 控制云台舵机角度
+- `: AI 1/0` 开启或关闭 AI 检测
+- `: TRK 1/0` 开启或关闭跟踪模式
+- `: CAM SHOT` 拍照
+- `: CAM REC` 开始录像
+- `: CAM END` 停止录像
 
-处理逻辑如下：
-
-- `SVO`：控制云台舵机角度
-- `AI`：开启或关闭 AI 检测
-- `TRK`：开启或关闭跟踪模式
-- `CAM SHOT`：拍照
-- `CAM REC`：开始录像
-- `CAM END`：停止录像
-
-模块收到命令后还会通过串口返回确认信息，例如：
-
-```text
-RPi Got: : CAM SHOT
-```
+模块收到命令后还会通过串口返回确认信息，例如：`RPi Got: : CAM SHOT`
 
 ### 2. 视频流推送
 
@@ -143,7 +130,7 @@ RPi Got: : CAM SHOT
 
 ### 摄像头模块
 
-`camera_module.py` 是核心模块，内部维护了多个状态和线程：
+`camera_module.py` 是核心模块，内部维护了如下几个状态和线程：
 
 - 相机采集线程
 - AI 处理线程
@@ -200,8 +187,6 @@ RPi Got: : CAM SHOT
 本模块与底盘主控项目 `Project` 直接关联。在主控项目中，以下命令会透传到树莓派：`SVO`，`CAM`，`AI`，`TRK`。
 
 ## 当前实现特点
-
-### 已实现
 
 - 串口命令控制舵机
 - 串口控制拍照与录像
